@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owo — Naija Budget Tracker</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0f1811">
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Owo<span>.</span></h1>
+      <div class="subtitle">A simple budget tracker for everyday Naija spending — data, transport, food, and more.</div>
+    </div>
+    <div class="balance-row">
+      <div class="balance-card spent">
+        <div class="balance-label">Amount Spent</div>
+        <div class="balance-amount" id="total-spent">₦0</div>
+        <div class="balance-sub" id="expense-count">0 expenses logged</div>
+      </div>
+      <div class="balance-card remaining" id="remaining-card">
+        <div class="balance-label">Remaining</div>
+        <div class="balance-amount" id="remaining-amount">—</div>
+        <div class="balance-sub" id="remaining-sub">No budget set</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="budget-card" id="budget-card">
+    <div class="budget-top">
+      <div>
+        <div class="add-form-title" style="margin-bottom:4px;" id="budget-title">Budget</div>
+        <div class="budget-amounts" id="budget-amounts">Set a budget to start tracking</div>
+      </div>
+      <div class="budget-set">
+        <select id="period-input">
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly" selected>Monthly</option>
+        </select>
+        <input type="number" id="budget-input" placeholder="₦ Set budget" />
+        <button id="budget-btn">Set</button>
+      </div>
+    </div>
+    <div class="budget-track" id="budget-track" style="display:none;">
+      <div class="budget-fill" id="budget-fill"></div>
+    </div>
+    <div class="budget-msg" id="budget-msg"></div>
+  </div>
+
+  <div class="add-form">
+    <div class="add-form-title">Log a new expense</div>
+    <div class="form-row">
+      <input type="text" name="desc" id="desc-input" placeholder="What did you spend on? e.g. Danfo to school" />
+      <input type="number" name="amount" id="amount-input" placeholder="₦ Amount" />
+      <select id="cat-input">
+        <option value="Transport">🚌 Transport</option>
+        <option value="Food">🍲 Food</option>
+        <option value="Data & Airtime">📶 Data & Airtime</option>
+        <option value="School">🎓 School</option>
+        <option value="Cloth">👕 Cloth</option>
+        <option value="Other">🧾 Other</option>
+      </select>
+      <button id="add-btn">Add</button>
+    </div>
+  </div>
+
+  <div class="section-title">Spending Breakdown</div>
+  <div class="breakdown" id="breakdown"></div>
+
+  <div class="section-title">Recent Expenses</div>
+  <div class="expense-list" id="expense-list"></div>
+
+  <div class="footer">Made by Ghazali Abdulhameed</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
